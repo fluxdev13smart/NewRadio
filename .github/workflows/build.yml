@@ -10,8 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -q -o FortunerRadio.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,10 +20,10 @@ jobs:
       - name: Build release APK
         run: gradle assembleRelease --no-daemon
       - name: Rename APK
-        run: mv app/build/outputs/apk/release/app-release.apk FortunerRadio.apk
+        run: mv app/build/outputs/apk/release/app-release.apk RadioFM.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Build ${{ github.run_number }}
-          files: FortunerRadio.apk
+          files: RadioFM.apk
